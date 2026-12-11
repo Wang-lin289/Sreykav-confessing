@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Srey Kav 💗</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; font-family: Georgia, "Times New Roman", serif;
+      color: #63394d; overflow-x: hidden;
+      background: radial-gradient(circle at top, #fff8fb, #f9dce8 55%, #f4c9dc);
+    }
+    .hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .heart { position: absolute; bottom: -40px; color: #e98bad; opacity: .55;
+      animation: float 9s linear infinite; font-size: 22px; }
+    @keyframes float { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
+    .card {
+      position: relative; width: min(100%, 560px); text-align: center;
+      padding: 38px 26px; border: 1px solid #fff; border-radius: 28px;
+      background: rgba(255,255,255,.84); box-shadow: 0 20px 70px #a85b7b30;
+      backdrop-filter: blur(8px);
+    }
+    .tiny { letter-spacing: 4px; text-transform: uppercase; color: #bd7894; font: 12px Arial,sans-serif; }
+    h1 { font-size: clamp(32px, 8vw, 48px); margin: 14px 0 8px; color: #a94d73; }
+    .khmer { font-size: 25px; margin: 0 0 22px; }
+    .message { font-size: 19px; line-height: 1.7; margin: 0 auto 24px; max-width: 420px; }
+    .emoji-line { font-size: 25px; letter-spacing: 8px; margin: 18px 0; }
+    .little-note { background: #fff7fa; border: 1px dashed #edb6ca; border-radius: 18px;
+      padding: 15px; margin: 18px auto; max-width: 430px; line-height: 1.7; }
+    .footer-hearts { font-size: 22px; letter-spacing: 5px; margin-top: 18px; }
+    .buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+    button {
+      border: 0; border-radius: 999px; padding: 14px 25px; cursor: pointer;
+      font-size: 16px; font-weight: bold; transition: transform .2s, box-shadow .2s;
+    }
+    button:hover { transform: translateY(-3px); box-shadow: 0 8px 20px #9e587344; }
+    .yes { background: #d85e8b; color: white; }
+    .maybe { background: #f7e6ed; color: #9c5573; }
+    #reply { min-height: 66px; font-size: 21px; line-height: 1.5; color: #a3446c; font-weight: bold; }
+    .music { margin-top: 25px; padding: 18px; border-radius: 18px; background: #fff3f7; }
+    .music strong { display: block; margin-bottom: 10px; }
+    audio { width: 100%; }
+    .note { font: 12px Arial,sans-serif; color: #987487; line-height: 1.5; margin-top: 18px; }
+    .signature { margin-top: 18px; color: #b56a89; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+  <main class="card">
+    <div class="tiny">A little message from me to you</div>
+    <h1>For Srey Kav 💗</h1>
+    <p class="khmer">ស្រិកែវ</p>
+    <div class="emoji-line" aria-label="flowers and hearts">🌷 🦋 💗 ✨ 🌷</div>
+    <p class="message">
+      There is something I've wanted to tell you for a little while… 🥹<br><br>
+      Whenever I talk with you, you make an ordinary day feel a little brighter. ☀️😊
+      I think you're special, and I would really like the chance to get to know you even better. 💕<br><br>
+      So, Srey Kav, would you like to give <b>You and Me</b> a chance? 💌
+    </p>
+    <div class="little-note">
+      🌸 You don't have to give an answer you don't mean.<br>
+      Your feelings matter, and I'll respect your choice either way. 🤍
+    </div>
+
+    <div class="buttons">
+      <button class="yes" onclick="sendAnswer('YES')">YES 💖🥹</button>
+      <button class="maybe" onclick="sendAnswer('MAYBE LATER')">MAYBE LATER 🌷🥺</button>
+    </div>
+    <div id="reply" role="status" aria-live="polite"></div>
+
+    <section class="music">
+      <strong>🎵 មិនសន្យា</strong>
+      <audio controls preload="none">
+        <source src="min_sanyaa.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
+      <div class="note">Add your legally obtained MP3 to this folder and name it <b>min_sanyaa.mp3</b>.</div>
+    </section>
+
+    <div class="signature">— From Me, to You 💌</div>
+    <div class="footer-hearts">💗 🌙 🧸 💞</div>
+    <div class="note" id="sendStatus">Your answer will be sent privately to the website owner's response sheet once connected.</div>
+  </main>
+
+  <script>
+    // After deploying the Google Apps Script, paste its Web App URL between the quotes.
+    const RESPONSE_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    for (let i = 0; i < 18; i++) {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = ["♥", "♡", "💗"][i % 3];
+      heart.style.left = (i * 5.7) + "%";
+      heart.style.animationDelay = (i * -0.7) + "s";
+      heart.style.animationDuration = (7 + (i % 5)) + "s";
+      document.getElementById("hearts").appendChild(heart);
+    }
+
+    async function sendAnswer(answer) {
+      const reply = document.getElementById("reply");
+      const status = document.getElementById("sendStatus");
+
+      if (answer === "YES") {
+        reply.textContent = "OMG!!! You accept me 😭❤️💖 I’m smiling so much right now! 🥹✨";
+      } else {
+        reply.textContent = "Can you think again? 🥺🌷 No rush at all — take your time. 🤍";
+      }
+
+      if (RESPONSE_URL.startsWith("https://")) {
+        status.textContent = "Sending your answer…";
+        try {
+          await fetch(RESPONSE_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+            body: new URLSearchParams({ answer, page: location.href })
+          });
+          status.textContent = "Thank you for answering. 💌";
+        } catch (error) {
+          status.textContent = "Your answer appeared here, but sending failed. Please try again.";
+        }
+      } else {
+        status.textContent = "Demo mode: connect the response sheet before publishing to receive her answer.";
+      }
+    }
+  </script>
+</body>
+</html>
